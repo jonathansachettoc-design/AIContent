@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Operação — Bruno Lima</title>
+<meta name="description" content="Painel integrado de operação de conteúdo do Delegado Bruno Lima e de estruturação do projeto paralelo de marketing.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1a31'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8h-4' fill='none' stroke='%23f0b44a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  // aplica o tema salvo antes de renderizar (evita "flash")
+  try { var t = localStorage.getItem('painel-bruno-lima:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#view">Pular para o conteúdo</a>
+
+<div class="app">
+  <aside class="side" id="side" aria-label="Navegação principal">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">PO</span>
+      <div>
+        <strong>Painel de Operação</strong>
+        <small>Dep. Delegado Bruno Lima</small>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button class="btn side-btn" data-act="openData" type="button"></button>
+      <button class="btn side-btn" data-act="openSettings" type="button"></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" data-act="toggleMenu"></div>
+
+  <div class="main-wrap">
+    <header class="top">
+      <button class="btn icon ghost menu-btn" data-act="toggleMenu" type="button" aria-label="Abrir menu"></button>
+      <div class="top-title">
+        <h1 id="viewTitle">Painel</h1>
+        <p id="viewSub"></p>
+      </div>
+      <div class="top-actions">
+        <span class="saved" id="saved" role="status" aria-live="polite"></span>
+        <button class="btn small" data-act="waSummary" type="button" id="btnWa"></button>
+        <button class="btn icon ghost" data-act="toggleTheme" type="button" id="btnTheme" aria-label="Alternar tema"></button>
+      </div>
+    </header>
+    <div id="banner"></div>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<dialog id="dlg" class="modal"></dialog>
+<dialog id="dlg2" class="modal small"></dialog>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+<script src="js/core.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/biz.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
